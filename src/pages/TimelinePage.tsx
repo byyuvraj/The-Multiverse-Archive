@@ -8,13 +8,19 @@ import {
   Clock,
   Filter,
   RotateCcw,
-  Search
+  Search,
+  Tv
 } from 'lucide-react';
 import {
+  ALL_ARCHIVE_ENTRIES,
+  FOX_XMEN_MOVIES,
   MCU_MOVIES,
+  MCU_SERIES,
+  SONY_MARVEL_MOVIES,
   type PhaseNumber,
   type SagaName,
   type TimelineMode,
+  type TimelineScope,
   getCharacterById,
   getCharacterDisplayName,
   getMovieById,
@@ -27,12 +33,26 @@ import { MovieDetailModal } from '../components/MovieDetailModal';
 
 const STORAGE_MODE_KEY = 'avengers-archive-timeline-mode';
 
+const SCOPE_OPTIONS: Array<{ id: TimelineScope; label: string; count: number }> = [
+  { id: 'mcu-all', label: 'MCU Films & Series', count: MCU_MOVIES.length + MCU_SERIES.length },
+  { id: 'mcu-films', label: 'MCU Films', count: MCU_MOVIES.length },
+  { id: 'mcu-series', label: 'Disney+ Series', count: MCU_SERIES.length },
+  { id: 'sony-marvel', label: 'Sony Spider-Man & SSU', count: SONY_MARVEL_MOVIES.length },
+  { id: 'fox-xmen', label: 'Fox X-Men', count: FOX_XMEN_MOVIES.length },
+  { id: 'all', label: 'All Multiverse', count: ALL_ARCHIVE_ENTRIES.length }
+];
+
+const VALID_SCOPES = new Set<TimelineScope>(SCOPE_OPTIONS.map((s) => s.id));
+
 export function TimelinePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [mode, setMode] = useState<TimelineMode>(() => {
     const saved = localStorage.getItem(STORAGE_MODE_KEY);
     return saved === 'chronological' ? 'chronological' : 'release';
   });
+
+  const urlScope = searchParams.get('scope') as TimelineScope | null;
+  const scope: TimelineScope = urlScope && VALID_SCOPES.has(urlScope) ? urlScope : 'mcu-all';
 
   const [query, setQuery] = useState('');
   const [sagaFilter, setSagaFilter] = useState<'All' | SagaName>('All');
@@ -46,29 +66,37 @@ export function TimelinePage() {
     localStorage.setItem(STORAGE_MODE_KEY, mode);
   }, [mode]);
 
+  const setScope = (nextScope: TimelineScope) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('scope', nextScope);
+    setSearchParams(next);
+  };
+
+  const scopedBaseEntries = useMemo(() => getMoviesSorted(mode, scope), [mode, scope]);
+
   const availableYears = useMemo(() => {
-    return Array.from(new Set(MCU_MOVIES.map((m) => m.releaseYear))).sort((a, b) => a - b);
-  }, []);
+    return Array.from(new Set(scopedBaseEntries.map((m) => m.releaseYear))).sort((a, b) => a - b);
+  }, [scopedBaseEntries]);
 
   const filteredMovies = useMemo(() => {
-    const sorted = getMoviesSorted(mode);
     const q = query.trim().toLowerCase();
 
-    return sorted.filter((movie) => {
+    return scopedBaseEntries.filter((movie) => {
       if (sagaFilter !== 'All' && movie.saga !== sagaFilter) return false;
       if (phaseFilter !== 'All' && movie.phase !== phaseFilter) return false;
       if (yearFilter !== 'All' && String(movie.releaseYear) !== yearFilter) return false;
       if (q) {
         const matchesTitle = movie.title.toLowerCase().includes(q);
         const matchesYear = String(movie.releaseYear).includes(q);
+        const matchesUniverse = movie.universeLabel.toLowerCase().includes(q);
         const matchesChars = movie.characters.some((c) =>
           getCharacterDisplayName(c).toLowerCase().includes(q)
         );
-        if (!matchesTitle && !matchesYear && !matchesChars) return false;
+        if (!matchesTitle && !matchesYear && !matchesUniverse && !matchesChars) return false;
       }
       return true;
     });
-  }, [mode, query, sagaFilter, phaseFilter, yearFilter]);
+  }, [scopedBaseEntries, query, sagaFilter, phaseFilter, yearFilter]);
 
   const hasActiveFilters =
     query.trim() !== '' || sagaFilter !== 'All' || phaseFilter !== 'All' || yearFilter !== 'All';
@@ -92,6 +120,23 @@ export function TimelinePage() {
     setSearchParams(next);
   };
 
+  const scopeDescription = (() => {
+    switch (scope) {
+      case 'mcu-films':
+        return 'Canonical Earth-616 MCU theatrical films from 2008 to 2026.';
+      case 'mcu-series':
+        return 'Marvel Studios Disney+ series and Special Presentations integrated into Earth-616 and multiverse lore.';
+      case 'sony-marvel':
+        return 'Non-MCU Sony Pictures Marvel films: Sam Raimi Trilogy, Marc Webb Duology, Spider-Verse, and Sony Spider-Man Universe.';
+      case 'fox-xmen':
+        return 'Non-MCU 20th Century Fox X-Men films (Earth-10005 original & revised timelines) bridging into Deadpool & Wolverine.';
+      case 'all':
+        return 'Complete archive spanning MCU films, Disney+ series, Sony Spider-Man/SSU, and Fox X-Men with explicit continuity labels.';
+      default:
+        return 'Complete Earth-616 Sacred Timeline combining MCU theatrical films and Disney+ series.';
+    }
+  })();
+
   return (
     <div className="min-h-screen bg-black pb-28">
       {/* Header & Mode Switcher */}
@@ -101,21 +146,22 @@ export function TimelinePage() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-3">
               <p className="font-mono-code text-[11px] font-medium tracking-[0.2em] text-[#E11D48] uppercase">
-                Timeline Explorer · {MCU_MOVIES.length} Theatrical Entries
+                Timeline Explorer · {ALL_ARCHIVE_ENTRIES.length} Total Indexed Entries
               </p>
               <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                The MCU Timeline
+                The Multiverse Timeline
               </h1>
               <p className="max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                {mode === 'release'
-                  ? 'Mode A · Theatrical Release Order: Experience the Marvel Cinematic Universe in the exact sequence audiences watched it unfold from 2008 to 2026.'
-                  : 'Mode B · In-Universe Chronological Order: Follow the Sacred Timeline narrative from WWII (1942) onward, with multiversal realities clearly labeled.'}
+                {scopeDescription}{' '}
+                <span className="text-zinc-300">
+                  ({mode === 'release' ? 'Mode A: Release Order' : 'Mode B: Chronological Order'})
+                </span>
               </p>
             </div>
 
             {/* Prominent Apple/Vercel Pill Toggle */}
             <div
-              className="inline-flex rounded-full border border-white/[0.12] bg-zinc-950 p-1 backdrop-blur-xl"
+              className="inline-flex shrink-0 rounded-full border border-white/[0.12] bg-zinc-950 p-1 backdrop-blur-xl"
               role="group"
               aria-label="Timeline ordering mode"
             >
@@ -157,15 +203,43 @@ export function TimelinePage() {
             </div>
           </div>
 
+          {/* Universe & Continuity Scope Pills */}
+          <div className="mt-7 flex flex-wrap gap-2">
+            {SCOPE_OPTIONS.map((opt) => {
+              const active = scope === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setScope(opt.id)}
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition ${
+                    active
+                      ? 'border-white bg-white text-black'
+                      : 'border-white/[0.1] bg-zinc-950 text-zinc-300 hover:border-white/25 hover:text-white'
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  <span
+                    className={`font-mono-code rounded-full px-1.5 py-0.5 text-[10px] ${
+                      active ? 'bg-black/10 text-black' : 'bg-white/[0.06] text-zinc-400'
+                    }`}
+                  >
+                    {opt.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Filter Bar */}
-          <div className="mt-8 grid gap-3 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-3.5 md:grid-cols-12">
+          <div className="mt-5 grid gap-3 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-3.5 md:grid-cols-12">
             <div className="relative md:col-span-4">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search title, year, or character..."
+                placeholder="Search title, year, universe, or character..."
                 aria-label="Filter timeline by title or character"
                 className="w-full rounded-xl border border-white/[0.08] bg-black py-2.5 pr-3 pl-10 text-sm text-white placeholder-zinc-500 focus:border-white/30 focus:outline-none"
               />
@@ -178,9 +252,10 @@ export function TimelinePage() {
                 aria-label="Filter by Saga"
                 className="w-full rounded-xl border border-white/[0.08] bg-black px-3 py-2.5 text-sm text-white focus:border-white/30 focus:outline-none"
               >
-                <option value="All">All Sagas</option>
+                <option value="All">All Sagas & Continuities</option>
                 <option value="Infinity Saga">Infinity Saga (Phases 1–3)</option>
                 <option value="Multiverse Saga">Multiverse Saga (Phases 4–6)</option>
+                <option value="Legacy Multiverse">Legacy Multiverse (Sony & Fox)</option>
               </select>
             </div>
 
@@ -238,10 +313,10 @@ export function TimelinePage() {
             <span className="inline-flex items-center gap-1.5">
               <Filter className="h-3.5 w-3.5 text-[#E11D48]" />
               Showing <strong className="text-zinc-200">{filteredMovies.length}</strong> of{' '}
-              {MCU_MOVIES.length} archived films
+              {scopedBaseEntries.length} entries in this view
             </span>
             <span className="font-mono-code text-[11px]">
-              Click any film poster to open its story dossier
+              Non-MCU Sony and Fox films are explicitly tagged separate from Earth-616
             </span>
           </div>
         </div>
@@ -254,7 +329,7 @@ export function TimelinePage() {
             <AlertCircle className="mx-auto h-10 w-10 text-[#E11D48]" />
             <h2 className="font-display text-xl font-bold text-white">No Matching Entries</h2>
             <p className="text-sm text-zinc-400">
-              No archived MCU films match your current search or filter combination.
+              No archived entries match your current universe scope, search, or filter combination.
             </p>
             <button
               type="button"
@@ -276,10 +351,21 @@ export function TimelinePage() {
               <div className="space-y-10 lg:space-y-14">
                 {filteredMovies.map((movie, index) => {
                   const isLeft = index % 2 === 0;
-                  const positionNumber =
-                    mode === 'release' ? movie.releaseOrder : movie.chronologicalPosition;
+                  const positionNumber = index + 1;
                   const prevInList = index > 0 ? filteredMovies[index - 1] : null;
-                  const showPhaseDivider = !prevInList || prevInList.phase !== movie.phase;
+                  const currentGroupLabel = movie.phase
+                    ? `${movie.saga} · Phase ${movie.phase}`
+                    : movie.continuity === 'sony-marvel'
+                      ? 'Sony Pictures Marvel Continuity (Non-MCU)'
+                      : '20th Century Fox X-Men Continuity (Non-MCU)';
+                  const prevGroupLabel = prevInList
+                    ? prevInList.phase
+                      ? `${prevInList.saga} · Phase ${prevInList.phase}`
+                      : prevInList.continuity === 'sony-marvel'
+                        ? 'Sony Pictures Marvel Continuity (Non-MCU)'
+                        : '20th Century Fox X-Men Continuity (Non-MCU)'
+                    : null;
+                  const showDivider = currentGroupLabel !== prevGroupLabel;
 
                   return (
                     <motion.div
@@ -291,11 +377,15 @@ export function TimelinePage() {
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      {showPhaseDivider && (
+                      {showDivider && (
                         <div className="relative z-10 mb-8 flex justify-start pl-10 lg:justify-center lg:pl-0">
-                          <span className="font-mono-code inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-black px-4 py-1.5 text-[11px] font-medium tracking-[0.18em] text-zinc-200 uppercase shadow-[0_0_30px_rgba(0,0,0,0.95)]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
-                            {movie.saga} · Phase {movie.phase}
+                          <span className="font-mono-code inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-black px-4 py-1.5 text-[11px] font-medium tracking-[0.16em] text-zinc-200 uppercase shadow-[0_0_30px_rgba(0,0,0,0.95)]">
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                movie.isCanonicalMcu ? 'bg-[#E11D48]' : 'bg-amber-400'
+                              }`}
+                            />
+                            {currentGroupLabel}
                           </span>
                         </div>
                       )}
@@ -303,7 +393,9 @@ export function TimelinePage() {
                       <div className="relative grid grid-cols-1 items-center lg:grid-cols-2 lg:gap-14">
                         {/* Spine Marker */}
                         <div
-                          className="absolute top-8 left-4 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border border-white/25 bg-black shadow-[0_0_20px_rgba(225,29,72,0.45)] lg:top-1/2 lg:left-1/2 lg:-translate-y-1/2"
+                          className={`absolute top-8 left-4 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border bg-black shadow-[0_0_20px_rgba(225,29,72,0.4)] lg:top-1/2 lg:left-1/2 lg:-translate-y-1/2 ${
+                            movie.isCanonicalMcu ? 'border-white/25' : 'border-amber-400/50'
+                          }`}
                           aria-hidden="true"
                         >
                           <span className="font-mono-code text-[10px] font-bold text-white">
@@ -336,17 +428,24 @@ export function TimelinePage() {
 
                               <div className="flex flex-1 flex-col justify-between space-y-3">
                                 <div>
-                                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                                     <span className="font-mono-code rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-semibold text-white">
-                                      {mode === 'release'
-                                        ? `REL #${movie.releaseOrder}`
-                                        : `CHRONO #${movie.chronologicalPosition}`}
+                                      #{positionNumber} · {movie.releaseYear}
                                     </span>
-                                    <span className="font-mono-code text-zinc-400">
-                                      {movie.releaseYear}
-                                    </span>
-                                    <span className="font-mono-code rounded-full border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-sky-300">
-                                      Story: {movie.inUniverseYear}
+                                    <span
+                                      className={`font-mono-code inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] ${
+                                        movie.mediaType === 'series' || movie.mediaType === 'special'
+                                          ? 'border-sky-500/30 bg-sky-500/10 text-sky-300'
+                                          : movie.isCanonicalMcu
+                                            ? 'border-white/10 bg-white/[0.04] text-zinc-300'
+                                            : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                                      }`}
+                                    >
+                                      {(movie.mediaType === 'series' ||
+                                        movie.mediaType === 'special') && (
+                                        <Tv className="h-2.5 w-2.5" />
+                                      )}
+                                      {movie.universeLabel}
                                     </span>
                                   </div>
 
@@ -360,13 +459,10 @@ export function TimelinePage() {
                                     </button>
                                   </h2>
 
-                                  {movie.chronologyStatus !== 'confirmed' && (
-                                    <p className="mt-1 text-[11px] font-medium text-amber-300">
-                                      {movie.chronologyStatus === 'multiversal'
-                                        ? 'Alternate Universe / Multiversal Placement'
-                                        : 'Approximate Chronology'}
-                                    </p>
-                                  )}
+                                  <p className="font-mono-code mt-1 text-[11px] text-sky-300/90">
+                                    Story Setting: {movie.inUniverseYear}
+                                    {movie.seasonsLabel ? ` · ${movie.seasonsLabel}` : ''}
+                                  </p>
 
                                   <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-400 sm:text-sm">
                                     {movie.synopsis}
@@ -374,39 +470,51 @@ export function TimelinePage() {
                                 </div>
 
                                 <div className="space-y-3 pt-1">
-                                  <div className="flex flex-wrap items-center gap-1.5">
-                                    {movie.characters.slice(0, 4).map((charId) => {
-                                      const char = getCharacterById(charId);
-                                      return (
-                                        <Link
-                                          key={charId}
-                                          to={`/characters?hero=${charId}`}
-                                          className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] py-0.5 pr-2.5 pl-1 text-[11px] text-zinc-300 transition hover:border-white/25 hover:text-white"
-                                        >
-                                          {char && (
-                                            <CharacterPortrait
-                                              name={char.name}
-                                              imageUrl={char.imageUrl}
-                                              monogram={char.monogram}
-                                              accentColor={char.accentColor}
-                                              size="xs"
-                                              className="!h-4 !w-4"
-                                            />
-                                          )}
-                                          <span>{getCharacterDisplayName(charId)}</span>
-                                        </Link>
-                                      );
-                                    })}
-                                    {movie.characters.length > 4 && (
-                                      <span className="px-1 text-[11px] text-zinc-500">
-                                        +{movie.characters.length - 4}
-                                      </span>
-                                    )}
-                                  </div>
+                                  {movie.characters.length > 0 && (
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                      {movie.characters.slice(0, 4).map((charId) => {
+                                        const char = getCharacterById(charId);
+                                        if (char) {
+                                          return (
+                                            <Link
+                                              key={charId}
+                                              to={`/characters?hero=${charId}`}
+                                              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] py-0.5 pr-2.5 pl-1 text-[11px] text-zinc-300 transition hover:border-white/25 hover:text-white"
+                                            >
+                                              <CharacterPortrait
+                                                name={char.name}
+                                                imageUrl={char.imageUrl}
+                                                monogram={char.monogram}
+                                                accentColor={char.accentColor}
+                                                size="xs"
+                                                className="!h-4 !w-4"
+                                              />
+                                              <span>{char.name}</span>
+                                            </Link>
+                                          );
+                                        }
+                                        return (
+                                          <span
+                                            key={charId}
+                                            className="rounded-full border border-white/[0.06] bg-white/[0.02] px-2.5 py-0.5 text-[11px] text-zinc-400"
+                                          >
+                                            {getCharacterDisplayName(charId)}
+                                          </span>
+                                        );
+                                      })}
+                                      {movie.characters.length > 4 && (
+                                        <span className="px-1 text-[11px] text-zinc-500">
+                                          +{movie.characters.length - 4}
+                                        </span>
+                                      )}
+                                    </div>
+                                  )}
 
                                   <div className="flex items-center justify-between border-t border-white/[0.06] pt-3">
                                     <span className="font-mono-code text-[10px] text-zinc-500 uppercase">
-                                      Phase {movie.phase} · {movie.saga}
+                                      {movie.phase
+                                        ? `Phase ${movie.phase} · ${movie.saga}`
+                                        : movie.saga}
                                     </span>
                                     <button
                                       type="button"
@@ -435,6 +543,7 @@ export function TimelinePage() {
       <MovieDetailModal
         movie={selectedMovie}
         mode={mode}
+        scope={scope}
         onClose={closeMovie}
         onSelectMovie={openMovie}
       />

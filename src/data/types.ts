@@ -1,8 +1,10 @@
-export type SagaName = 'Infinity Saga' | 'Multiverse Saga';
+export type SagaName = 'Infinity Saga' | 'Multiverse Saga' | 'Legacy Multiverse';
+
+export type ContinuityGroup = 'mcu-film' | 'mcu-series' | 'sony-marvel' | 'fox-xmen';
 
 export type PhaseNumber = 1 | 2 | 3 | 4 | 5 | 6;
 
-export type MediaType = 'movie' | 'series';
+export type MediaType = 'movie' | 'series' | 'special';
 
 export type ChronologyStatus = 'confirmed' | 'multiversal' | 'approximate';
 
@@ -65,6 +67,9 @@ export interface MovieArtwork {
 export interface ArchiveEntry {
   id: string;
   mediaType: MediaType;
+  continuity: ContinuityGroup;
+  universeLabel: string;
+  isCanonicalMcu: boolean;
   title: string;
   releaseDate: string; // ISO YYYY-MM-DD
   releaseYear: number;
@@ -73,7 +78,7 @@ export interface ArchiveEntry {
   inUniverseYear: string;
   chronologyStatus: ChronologyStatus;
   chronologyNote?: string;
-  phase: PhaseNumber;
+  phase?: PhaseNumber;
   saga: SagaName;
   runtimeMinutes?: number;
   director: string;
@@ -84,6 +89,7 @@ export interface ArchiveEntry {
   keyArtifactOrEvent: string;
   artwork: MovieArtwork;
   episodeCount?: number;
+  seasonsLabel?: string;
   platform?: 'Theatrical' | 'Disney+';
 }
 

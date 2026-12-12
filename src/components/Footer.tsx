@@ -71,8 +71,7 @@ export function Footer() {
               </li>
             </ul>
             <p className="font-mono-code pt-3 text-[11px] text-zinc-600">
-              Dataset Scope: 38 Theatrical MCU Films (2008–2026) · Schema ready for future
-              Disney+ series expansion.
+              Dataset Scope: 38 MCU Films · 19 Disney+ Series · 13 Sony Marvel · 13 Fox X-Men.
             </p>
           </div>
         </div>

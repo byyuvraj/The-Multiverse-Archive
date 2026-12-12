@@ -9,23 +9,33 @@ import {
   Layers,
   Shield,
   Sparkles,
+  Tv,
   Users
 } from 'lucide-react';
 import { PosterArtwork } from '../components/PosterArtwork';
 import { CharacterPortrait } from '../components/CharacterPortrait';
 import { SpotlightCard } from '../components/SpotlightCard';
-import { MCU_CHARACTERS, MCU_MOVIES, getCharacterById, getMovieById } from '../data';
+import {
+  ALL_ARCHIVE_ENTRIES,
+  FOX_XMEN_MOVIES,
+  MCU_CHARACTERS,
+  MCU_MOVIES,
+  MCU_SERIES,
+  SONY_MARVEL_MOVIES,
+  getCharacterById,
+  getMovieById
+} from '../data';
 
 const HERO_POSTER_IDS = [
   'iron-man',
   'the-avengers',
-  'captain-america-the-winter-soldier',
+  'loki-series',
   'avengers-infinity-war',
   'avengers-endgame',
   'spider-man-no-way-home',
-  'deadpool-and-wolverine',
-  'the-fantastic-four-first-steps',
-  'spider-man-brand-new-day'
+  'across-the-spider-verse',
+  'x-men-days-of-future-past',
+  'the-fantastic-four-first-steps'
 ];
 
 const SHOWCASE_HERO_IDS = [
@@ -50,8 +60,10 @@ export function HomePage() {
   const heroPosters = HERO_POSTER_IDS.map((id) => getMovieById(id)).filter(Boolean);
   const showcaseHeroes = SHOWCASE_HERO_IDS.map((id) => getCharacterById(id)).filter(Boolean);
   const ironMan = getMovieById('iron-man');
-  const capFirst = getMovieById('captain-america-the-first-avenger');
-  const marqueeMovies = MCU_MOVIES.filter((_, i) => i % 2 === 0);
+  const lokiSeries = getMovieById('loki-series');
+  const spiderVerse = getMovieById('across-the-spider-verse');
+  const xmenDofp = getMovieById('x-men-days-of-future-past');
+  const marqueeMovies = ALL_ARCHIVE_ENTRIES.filter((_, i) => i % 3 === 0);
 
   return (
     <div className="bg-black text-zinc-50">
@@ -108,7 +120,7 @@ export function HomePage() {
             <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-zinc-950/80 px-4 py-1.5 backdrop-blur-xl">
               <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48] shadow-[0_0_12px_#E11D48]" />
               <span className="font-mono-code text-[11px] font-medium tracking-[0.18em] text-zinc-300 uppercase">
-                The Avengers Archive · Phases 1–6
+                The Avengers Archive · MCU, Disney+, Sony & X-Men
               </span>
             </div>
 
@@ -144,27 +156,33 @@ export function HomePage() {
             </div>
 
             {/* Minimal Apple Metric Strip */}
-            <div className="mx-auto grid max-w-xl grid-cols-3 divide-x divide-white/[0.1] rounded-2xl border border-white/[0.08] bg-zinc-950/75 py-4 backdrop-blur-xl">
+            <div className="mx-auto grid max-w-2xl grid-cols-2 divide-x divide-white/[0.1] rounded-2xl border border-white/[0.08] bg-zinc-950/75 py-4 backdrop-blur-xl sm:grid-cols-4">
               <div>
-                <p className="font-display text-2xl font-bold text-white sm:text-3xl">
-                  {MCU_MOVIES.length}
-                </p>
-                <p className="font-mono-code text-[10px] tracking-[0.16em] text-zinc-400 uppercase">
-                  Theatrical Films
+                <p className="font-display text-2xl font-bold text-white">{MCU_MOVIES.length}</p>
+                <p className="font-mono-code text-[10px] tracking-[0.14em] text-zinc-400 uppercase">
+                  MCU Films
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-white sm:text-3xl">
+                <p className="font-display text-2xl font-bold text-sky-400">{MCU_SERIES.length}</p>
+                <p className="font-mono-code text-[10px] tracking-[0.14em] text-zinc-400 uppercase">
+                  Disney+ Series
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-bold text-amber-400">
+                  {SONY_MARVEL_MOVIES.length + FOX_XMEN_MOVIES.length}
+                </p>
+                <p className="font-mono-code text-[10px] tracking-[0.14em] text-zinc-400 uppercase">
+                  Sony & X-Men
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-bold text-[#E11D48]">
                   {MCU_CHARACTERS.length}
                 </p>
-                <p className="font-mono-code text-[10px] tracking-[0.16em] text-zinc-400 uppercase">
+                <p className="font-mono-code text-[10px] tracking-[0.14em] text-zinc-400 uppercase">
                   Hero Dossiers
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl font-bold text-[#E11D48] sm:text-3xl">2</p>
-                <p className="font-mono-code text-[10px] tracking-[0.16em] text-zinc-400 uppercase">
-                  Timeline Modes
                 </p>
               </div>
             </div>
@@ -178,7 +196,7 @@ export function HomePage() {
           {[...marqueeMovies, ...marqueeMovies].map((movie, idx) => (
             <Link
               key={`${movie.id}-${idx}`}
-              to={`/timeline?movie=${movie.id}`}
+              to={`/timeline?scope=all&movie=${movie.id}`}
               className="w-28 shrink-0 transition duration-300 hover:-translate-y-1.5 sm:w-32"
             >
               <PosterArtwork
@@ -205,8 +223,8 @@ export function HomePage() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-            Navigate 18 years of theatrical storytelling across release order, in-universe
-            chronology, team evolution, and character networks.
+            Explore {ALL_ARCHIVE_ENTRIES.length} total entries spanning MCU Films, Disney+ Series,
+            Sony Spider-Man/SSU, and 20th Century Fox X-Men, cleanly separated by continuity.
           </p>
         </div>
 
@@ -216,7 +234,7 @@ export function HomePage() {
           spotlightColor="rgba(225, 29, 72, 0.14)"
         >
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-7">
+            <div className="space-y-5 lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#E11D48]/30 bg-[#E11D48]/10 px-3 py-1 text-xs font-medium text-rose-300">
                 <Clock className="h-3.5 w-3.5" />
                 <span>01 · Flagship Feature</span>
@@ -225,26 +243,45 @@ export function HomePage() {
                 Explore the Timeline
               </h3>
               <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Toggle instantly between theatrical <strong className="text-white">Release Order</strong>{' '}
-                (starting with 2008’s <em>Iron Man</em>) and in-universe{' '}
-                <strong className="text-white">Chronological Order</strong> (beginning in 1942 WWII
-                with <em>Captain America: The First Avenger</em>). Filter by Saga, Phase, release
-                year, and inspect story connections.
+                Switch between <strong className="text-white">Release Order</strong> and{' '}
+                <strong className="text-white">Chronological Order</strong> across Earth-616 MCU
+                Films, Disney+ Series, Sony’s Spider-Man universes, and Fox’s X-Men continuity.
               </p>
-              <Link
-                to="/timeline"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-xs font-semibold text-black transition hover:bg-zinc-200"
-              >
-                <span>Open Timeline Explorer</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <div className="flex flex-wrap gap-2.5">
+                <Link
+                  to="/timeline?scope=mcu-all"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition hover:bg-zinc-200"
+                >
+                  <span>MCU Films & Series</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  to="/timeline?scope=mcu-series"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs font-medium text-sky-300 transition hover:bg-sky-500/20"
+                >
+                  <Tv className="h-3.5 w-3.5" />
+                  <span>Disney+ Series ({MCU_SERIES.length})</span>
+                </Link>
+                <Link
+                  to="/timeline?scope=sony-marvel"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-medium text-zinc-200 transition hover:bg-white/[0.1]"
+                >
+                  <span>Sony ({SONY_MARVEL_MOVIES.length})</span>
+                </Link>
+                <Link
+                  to="/timeline?scope=fox-xmen"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs font-medium text-amber-300 transition hover:bg-amber-500/20"
+                >
+                  <span>Fox X-Men ({FOX_XMEN_MOVIES.length})</span>
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-6">
               {ironMan && (
-                <Link to={`/timeline?movie=${ironMan.id}`} className="space-y-2 group">
-                  <div className="font-mono-code text-[10px] tracking-wider text-zinc-400 uppercase">
-                    Mode A · Release #1
+                <Link to={`/timeline?scope=mcu-films&movie=${ironMan.id}`} className="space-y-1.5">
+                  <div className="font-mono-code text-[9px] tracking-wider text-zinc-400 uppercase">
+                    MCU Film
                   </div>
                   <PosterArtwork
                     title={ironMan.title}
@@ -255,16 +292,53 @@ export function HomePage() {
                   />
                 </Link>
               )}
-              {capFirst && (
-                <Link to={`/timeline?movie=${capFirst.id}`} className="space-y-2 group">
-                  <div className="font-mono-code text-[10px] tracking-wider text-rose-400 uppercase">
-                    Mode B · Chrono #1
+              {lokiSeries && (
+                <Link
+                  to={`/timeline?scope=mcu-series&movie=${lokiSeries.id}`}
+                  className="space-y-1.5"
+                >
+                  <div className="font-mono-code text-[9px] tracking-wider text-sky-400 uppercase">
+                    Disney+ Series
                   </div>
                   <PosterArtwork
-                    title={capFirst.title}
-                    posterUrl={capFirst.posterUrl}
-                    artwork={capFirst.artwork}
-                    releaseYear={capFirst.releaseYear}
+                    title={lokiSeries.title}
+                    posterUrl={lokiSeries.posterUrl}
+                    artwork={lokiSeries.artwork}
+                    releaseYear={lokiSeries.releaseYear}
+                    size="sm"
+                  />
+                </Link>
+              )}
+              {spiderVerse && (
+                <Link
+                  to={`/timeline?scope=sony-marvel&movie=${spiderVerse.id}`}
+                  className="space-y-1.5"
+                >
+                  <div className="font-mono-code text-[9px] tracking-wider text-rose-400 uppercase">
+                    Sony Marvel
+                  </div>
+                  <PosterArtwork
+                    title={spiderVerse.title}
+                    posterUrl={spiderVerse.posterUrl}
+                    artwork={spiderVerse.artwork}
+                    releaseYear={spiderVerse.releaseYear}
+                    size="sm"
+                  />
+                </Link>
+              )}
+              {xmenDofp && (
+                <Link
+                  to={`/timeline?scope=fox-xmen&movie=${xmenDofp.id}`}
+                  className="space-y-1.5"
+                >
+                  <div className="font-mono-code text-[9px] tracking-wider text-amber-400 uppercase">
+                    Fox X-Men
+                  </div>
+                  <PosterArtwork
+                    title={xmenDofp.title}
+                    posterUrl={xmenDofp.posterUrl}
+                    artwork={xmenDofp.artwork}
+                    releaseYear={xmenDofp.releaseYear}
                     size="sm"
                   />
                 </Link>
@@ -347,8 +421,8 @@ export function HomePage() {
                   )}
                 </div>
                 <p className="text-sm leading-relaxed text-zinc-400">
-                  Browse 37 MCU dossiers with real photography, team filters, and interactive
-                  relationship graphs.
+                  Browse {MCU_CHARACTERS.length} dossiers with real photography, team filters, and
+                  interactive relationship graphs.
                 </p>
               </div>
               <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-white">

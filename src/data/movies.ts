@@ -4,6 +4,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'iron-man',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/iron-man.jpg',
     title: 'Iron Man',
     releaseDate: '2008-05-02',
@@ -50,6 +53,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'the-incredible-hulk',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/the-incredible-hulk.jpg',
     title: 'The Incredible Hulk',
     releaseDate: '2008-06-13',
@@ -92,6 +98,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'iron-man-2',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/iron-man-2.jpg',
     title: 'Iron Man 2',
     releaseDate: '2010-05-07',
@@ -133,6 +142,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'thor',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/thor.jpg',
     title: 'Thor',
     releaseDate: '2011-05-06',
@@ -174,6 +186,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'captain-america-the-first-avenger',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/captain-america-the-first-avenger.jpg',
     title: 'Captain America: The First Avenger',
     releaseDate: '2011-07-22',
@@ -221,6 +236,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'the-avengers',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/the-avengers.jpg',
     title: 'The Avengers',
     releaseDate: '2012-05-04',
@@ -276,6 +294,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'iron-man-3',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/iron-man-3.jpg',
     title: 'Iron Man 3',
     releaseDate: '2013-05-03',
@@ -317,6 +338,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'thor-the-dark-world',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/thor-the-dark-world.jpg',
     title: 'Thor: The Dark World',
     releaseDate: '2013-11-08',
@@ -358,6 +382,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'captain-america-the-winter-soldier',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/captain-america-the-winter-soldier.jpg',
     title: 'Captain America: The Winter Soldier',
     releaseDate: '2014-04-04',
@@ -399,6 +426,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'guardians-of-the-galaxy',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/guardians-of-the-galaxy.jpg',
     title: 'Guardians of the Galaxy',
     releaseDate: '2014-08-01',
@@ -440,6 +470,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'avengers-age-of-ultron',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/avengers-age-of-ultron.jpg',
     title: 'Avengers: Age of Ultron',
     releaseDate: '2015-05-01',
@@ -492,6 +525,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'ant-man',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/ant-man.jpg',
     title: 'Ant-Man',
     releaseDate: '2015-07-17',
@@ -533,6 +569,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'captain-america-civil-war',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/captain-america-civil-war.jpg',
     title: 'Captain America: Civil War',
     releaseDate: '2016-05-06',
@@ -592,6 +631,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'doctor-strange',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/doctor-strange.jpg',
     title: 'Doctor Strange',
     releaseDate: '2016-11-04',
@@ -633,6 +675,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'guardians-of-the-galaxy-vol-2',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/guardians-of-the-galaxy-vol-2.jpg',
     title: 'Guardians of the Galaxy Vol. 2',
     releaseDate: '2017-05-05',
@@ -670,6 +715,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'spider-man-homecoming',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/spider-man-homecoming.jpg',
     title: 'Spider-Man: Homecoming',
     releaseDate: '2017-07-07',
@@ -711,6 +759,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'thor-ragnarok',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/thor-ragnarok.jpg',
     title: 'Thor: Ragnarok',
     releaseDate: '2017-11-03',
@@ -747,6 +798,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'black-panther',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/black-panther.jpg',
     title: 'Black Panther',
     releaseDate: '2018-02-16',
@@ -789,6 +843,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'avengers-infinity-war',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/avengers-infinity-war.jpg',
     title: 'Avengers: Infinity War',
     releaseDate: '2018-04-27',
@@ -857,6 +914,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'ant-man-and-the-wasp',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/ant-man-and-the-wasp.jpg',
     title: 'Ant-Man and the Wasp',
     releaseDate: '2018-07-06',
@@ -899,6 +959,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'captain-marvel',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/captain-marvel.jpg',
     title: 'Captain Marvel',
     releaseDate: '2019-03-08',
@@ -941,6 +1004,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'avengers-endgame',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/avengers-endgame.jpg',
     title: 'Avengers: Endgame',
     releaseDate: '2019-04-26',
@@ -1020,6 +1086,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'spider-man-far-from-home',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/spider-man-far-from-home.jpg',
     title: 'Spider-Man: Far From Home',
     releaseDate: '2019-07-02',
@@ -1057,6 +1126,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'black-widow',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/black-widow.jpg',
     title: 'Black Widow',
     releaseDate: '2021-07-09',
@@ -1099,6 +1171,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'shang-chi',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/shang-chi.jpg',
     title: 'Shang-Chi and the Legend of the Ten Rings',
     releaseDate: '2021-09-03',
@@ -1135,6 +1210,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'eternals',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/eternals.jpg',
     title: 'Eternals',
     releaseDate: '2021-11-05',
@@ -1172,6 +1250,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'spider-man-no-way-home',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/spider-man-no-way-home.jpg',
     title: 'Spider-Man: No Way Home',
     releaseDate: '2021-12-17',
@@ -1213,6 +1294,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'doctor-strange-multiverse-of-madness',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/doctor-strange-multiverse-of-madness.jpg',
     title: 'Doctor Strange in the Multiverse of Madness',
     releaseDate: '2022-05-06',
@@ -1254,6 +1338,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'thor-love-and-thunder',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/thor-love-and-thunder.jpg',
     title: 'Thor: Love and Thunder',
     releaseDate: '2022-07-08',
@@ -1291,6 +1378,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'black-panther-wakanda-forever',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/black-panther-wakanda-forever.jpg',
     title: 'Black Panther: Wakanda Forever',
     releaseDate: '2022-11-11',
@@ -1327,6 +1417,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'ant-man-and-the-wasp-quantumania',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/ant-man-and-the-wasp-quantumania.jpg',
     title: 'Ant-Man and the Wasp: Quantumania',
     releaseDate: '2023-02-17',
@@ -1363,6 +1456,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'guardians-of-the-galaxy-vol-3',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/guardians-of-the-galaxy-vol-3.jpg',
     title: 'Guardians of the Galaxy Vol. 3',
     releaseDate: '2023-05-05',
@@ -1399,6 +1495,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'the-marvels',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/the-marvels.jpg',
     title: 'The Marvels',
     releaseDate: '2023-11-10',
@@ -1440,6 +1539,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'deadpool-and-wolverine',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-10005 / Void · MCU Multiverse',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/deadpool-and-wolverine.jpg',
     title: 'Deadpool & Wolverine',
     releaseDate: '2024-07-26',
@@ -1482,6 +1584,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'captain-america-brave-new-world',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/captain-america-brave-new-world.jpg',
     title: 'Captain America: Brave New World',
     releaseDate: '2025-02-14',
@@ -1528,6 +1633,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'thunderbolts',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/thunderbolts.jpg',
     title: 'Thunderbolts*',
     releaseDate: '2025-05-02',
@@ -1569,6 +1677,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'the-fantastic-four-first-steps',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-828 · MCU Multiverse Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/the-fantastic-four-first-steps.jpg',
     title: 'The Fantastic Four: First Steps',
     releaseDate: '2025-07-25',
@@ -1611,6 +1722,9 @@ export const MCU_MOVIES: ArchiveEntry[] = [
   {
     id: 'spider-man-brand-new-day',
     mediaType: 'movie',
+    continuity: 'mcu-film',
+    universeLabel: 'Earth-616 · MCU Film',
+    isCanonicalMcu: true,
     posterUrl: '/media/posters/spider-man-brand-new-day.jpg',
     title: 'Spider-Man: Brand New Day',
     releaseDate: '2026-07-31',

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Film, Search, Users, X } from 'lucide-react';
-import { MCU_CHARACTERS, MCU_MOVIES } from '../data';
+import { ALL_ARCHIVE_ENTRIES, MCU_CHARACTERS } from '../data';
 import { CharacterPortrait } from './CharacterPortrait';
 
 interface GlobalSearchModalProps {
@@ -30,18 +30,19 @@ export function GlobalSearchModal({ onClose }: GlobalSearchModalProps) {
     const q = query.trim().toLowerCase();
     if (!q) {
       return {
-        movieResults: MCU_MOVIES.slice(0, 4),
+        movieResults: ALL_ARCHIVE_ENTRIES.slice(0, 5),
         characterResults: MCU_CHARACTERS.slice(0, 4)
       };
     }
     return {
-      movieResults: MCU_MOVIES.filter(
+      movieResults: ALL_ARCHIVE_ENTRIES.filter(
         (m) =>
           m.title.toLowerCase().includes(q) ||
           m.saga.toLowerCase().includes(q) ||
+          m.universeLabel.toLowerCase().includes(q) ||
           m.inUniverseYear.toLowerCase().includes(q) ||
           String(m.releaseYear).includes(q)
-      ).slice(0, 6),
+      ).slice(0, 7),
       characterResults: MCU_CHARACTERS.filter(
         (c) =>
           c.name.toLowerCase().includes(q) ||
@@ -53,7 +54,7 @@ export function GlobalSearchModal({ onClose }: GlobalSearchModalProps) {
 
   const handleSelectMovie = (id: string) => {
     onClose();
-    navigate(`/timeline?movie=${id}`);
+    navigate(`/timeline?scope=all&movie=${id}`);
   };
 
   const handleSelectCharacter = (id: string) => {
@@ -81,7 +82,7 @@ export function GlobalSearchModal({ onClose }: GlobalSearchModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search MCU films, release years, heroes, or teams..."
+            placeholder="Search MCU films, Disney+ series, Sony Spider-Man, X-Men, or heroes..."
             className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none sm:text-base"
           />
           <button
@@ -95,16 +96,16 @@ export function GlobalSearchModal({ onClose }: GlobalSearchModalProps) {
         </div>
 
         <div data-lenis-prevent className="max-h-[65vh] overflow-y-auto p-4 space-y-6">
-          {/* Movies */}
+          {/* Titles */}
           <div>
             <div className="mb-2 flex items-center justify-between text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
               <span className="inline-flex items-center gap-1.5">
-                <Film className="h-3.5 w-3.5 text-[#E11D48]" /> Films ({movieResults.length})
+                <Film className="h-3.5 w-3.5 text-[#E11D48]" /> Films & Series ({movieResults.length})
               </span>
               {!query && <span className="font-mono-code text-[10px] text-zinc-500">Featured</span>}
             </div>
             {movieResults.length === 0 ? (
-              <p className="py-2 text-xs text-zinc-500">No matching MCU films found.</p>
+              <p className="py-2 text-xs text-zinc-500">No matching films or series found.</p>
             ) : (
               <div className="grid gap-1.5">
                 {movieResults.map((movie) => (
@@ -123,7 +124,7 @@ export function GlobalSearchModal({ onClose }: GlobalSearchModalProps) {
                       <div>
                         <p className="text-sm font-medium text-white">{movie.title}</p>
                         <p className="font-mono-code text-[11px] text-zinc-400">
-                          {movie.releaseYear} · Phase {movie.phase} · {movie.saga}
+                          {movie.releaseYear} · {movie.universeLabel}
                         </p>
                       </div>
                     </div>
@@ -181,7 +182,9 @@ export function GlobalSearchModal({ onClose }: GlobalSearchModalProps) {
 
         <div className="flex items-center justify-between border-t border-white/[0.08] bg-black/60 px-4 py-2 text-[11px] text-zinc-500">
           <span>Press ESC to close</span>
-          <span className="font-mono-code">38 Films · {MCU_CHARACTERS.length} Profiles</span>
+          <span className="font-mono-code">
+            {ALL_ARCHIVE_ENTRIES.length} Entries · {MCU_CHARACTERS.length} Profiles
+          </span>
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 **Explore the Universe. Connect the Stories.**
 
-An interactive, unofficial fan-made digital archive for exploring the Marvel Cinematic Universe, covering all 38 theatrical MCU films (2008-2026), dual timeline ordering, the evolution of the Avengers, character relationship networks, the Infinity & Multiverse Sagas, an interactive MCU Trivia Challenge, and *The Road to Doomsday* prediction lab.
+An interactive, unofficial fan-made digital archive for exploring the Marvel Cinematic Universe and adjacent Marvel live-action and animated continuities, covering 38 theatrical MCU films (2008-2026), 19 MCU Disney+ series and specials, 13 Sony Spider-Man and SSU films, and 13 Fox X-Men films. Features dual timeline ordering, the evolution of the Avengers, character relationship networks, the Infinity & Multiverse Sagas, an interactive MCU Trivia Challenge, and *The Road to Doomsday* prediction lab.
 
 > **Disclaimer:** This is an unofficial, fan-made project created for demonstration during an online event organized by **GDG On Campus, IPS Academy**. It is not affiliated with, endorsed by, or officially connected to Marvel Studios, The Walt Disney Company, or any related organization.
 
@@ -11,8 +11,9 @@ An interactive, unofficial fan-made digital archive for exploring the Marvel Cin
 ## Key Features
 
 - **Timeline Explorer (`/timeline`)**
-  - Switch live between **Mode A: Release Order** (2008–2026) and **Mode B: In-Universe Chronological Order** (1942 onward), persisted in `localStorage`.
-  - Filter by Saga, Phase (1–6), Release Year, and Search by movie title or character.
+  - Switch live between **Mode A: Release Order** and **Mode B: In-Universe Chronological Order**, persisted in `localStorage`.
+  - Filter across **MCU Films & Series (57)**, **MCU Films (38)**, **Disney+ Series (19)**, **Sony Spider-Man & SSU (13)**, **Fox X-Men (13)**, and **All Multiverse (83)** with non-MCU continuities clearly badged.
+  - Filter by Saga, Phase (1-6), Release Year, and Search by title, universe, or character.
   - Vertical architectural spine with alternating nodes, multiversal chronology labels, and rich Movie Detail dossiers with **Important Story Connections** and timeline-aware Previous/Next navigation.
 - **The Evolution of the Avengers (`/avengers`)**
   - Six structured canon milestones tracing the team from Manhattan (2012) through the Civil War schism, Endgame, Sam Wilson’s Captain America, and *Thunderbolts\** / New Avengers.
@@ -88,8 +89,9 @@ Because this is a static single-page React application (SPA), it deploys cleanly
 
 All archive content lives in cleanly typed TypeScript modules inside `src/data/`:
 
-- `src/data/types.ts`: Core schemas (`ArchiveEntry`, `CharacterProfile`, `DoomsdayTheory`, etc.). Already includes optional `mediaType: 'movie' | 'series'`, `episodeCount`, and `platform` fields for future Disney+ series support.
-- `src/data/movies.ts`: Complete theatrical MCU filmography (`MCU_MOVIES`). To add a new movie or Disney+ series:
+- `src/data/types.ts`: Core schemas (`ArchiveEntry`, `CharacterProfile`, `DoomsdayTheory`, etc.) with `continuity`, `universeLabel`, `isCanonicalMcu`, `episodeCount`, and `platform` metadata.
+- `src/data/movies.ts`: Complete theatrical MCU filmography (`MCU_MOVIES`).
+- `src/data/seriesAndAdjacent.ts`: MCU Disney+ series & specials (`MCU_SERIES`), Sony Marvel (`SONY_MARVEL_MOVIES`), and 20th Century Fox X-Men (`FOX_XMEN_MOVIES`). To add a new movie or Disney+ series:
   1. Append a new `ArchiveEntry` object with a unique `id`, accurate `releaseDate`, `releaseOrder`, and `chronologicalPosition`.
   2. Link related `characters` and `importantConnections` IDs.
 - `src/data/characters.ts`: Hero/villain profiles (`MCU_CHARACTERS`) and `CHARACTER_DISPLAY_FALLBACKS`.
