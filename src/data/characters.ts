@@ -332,7 +332,7 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
     alias: 'Ant-Man',
     statusNote: 'Active · Earth-616',
     description:
-      'Electrical engineer and former thief chosen by Hank Pym to wield Pym Particle shrinking tech. His five-hour stay in the Quantum Realm—five years on Earth—unlocked the Avengers’ Time Heist.',
+      'Electrical engineer and former thief chosen by Hank Pym to wield Pym Particle shrinking tech. His five-hour stay in the Quantum Realm (five years on Earth) unlocked the Avengers’ Time Heist.',
     firstAppearance: 'ant-man',
     appearances: [
       'ant-man',

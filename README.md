@@ -2,7 +2,7 @@
 
 **Explore the Universe. Connect the Stories.**
 
-An interactive, unofficial fan-made digital archive for exploring the Marvel Cinematic Universe—covering all 38 theatrical MCU films (2008–2026), dual timeline ordering, the evolution of the Avengers, character relationship networks, the Infinity & Multiverse Sagas, an interactive MCU Trivia Challenge, and *The Road to Doomsday* prediction lab.
+An interactive, unofficial fan-made digital archive for exploring the Marvel Cinematic Universe, covering all 38 theatrical MCU films (2008-2026), dual timeline ordering, the evolution of the Avengers, character relationship networks, the Infinity & Multiverse Sagas, an interactive MCU Trivia Challenge, and *The Road to Doomsday* prediction lab.
 
 > **Disclaimer:** This is an unofficial, fan-made project created for demonstration during an online event organized by **GDG On Campus, IPS Academy**. It is not affiliated with, endorsed by, or officially connected to Marvel Studios, The Walt Disney Company, or any related organization.
 
@@ -88,12 +88,12 @@ Because this is a static single-page React application (SPA), it deploys cleanly
 
 All archive content lives in cleanly typed TypeScript modules inside `src/data/`:
 
-- `src/data/types.ts` — Core schemas (`ArchiveEntry`, `CharacterProfile`, `DoomsdayTheory`, etc.). Already includes optional `mediaType: 'movie' | 'series'`, `episodeCount`, and `platform` fields for future Disney+ series support.
-- `src/data/movies.ts` — Complete theatrical MCU filmography (`MCU_MOVIES`). To add a new movie or Disney+ series:
+- `src/data/types.ts`: Core schemas (`ArchiveEntry`, `CharacterProfile`, `DoomsdayTheory`, etc.). Already includes optional `mediaType: 'movie' | 'series'`, `episodeCount`, and `platform` fields for future Disney+ series support.
+- `src/data/movies.ts`: Complete theatrical MCU filmography (`MCU_MOVIES`). To add a new movie or Disney+ series:
   1. Append a new `ArchiveEntry` object with a unique `id`, accurate `releaseDate`, `releaseOrder`, and `chronologicalPosition`.
   2. Link related `characters` and `importantConnections` IDs.
-- `src/data/characters.ts` — Hero/villain profiles (`MCU_CHARACTERS`) and `CHARACTER_DISPLAY_FALLBACKS`.
-- `src/data/avengersEvolution.ts` — Team evolution milestones.
-- `src/data/sagas.ts` — Infinity Stones, Saga turning points, and comparison rows.
-- `src/data/doomsday.ts` — Confirmed public facts, rewatch context, and seed theories.
-- `src/data/quiz.ts` — Trivia questions.
+- `src/data/characters.ts`: Hero/villain profiles (`MCU_CHARACTERS`) and `CHARACTER_DISPLAY_FALLBACKS`.
+- `src/data/avengersEvolution.ts`: Team evolution milestones.
+- `src/data/sagas.ts`: Infinity Stones, Saga turning points, and comparison rows.
+- `src/data/doomsday.ts`: Confirmed public facts, rewatch context, and seed theories.
+- `src/data/quiz.ts`: Trivia questions.

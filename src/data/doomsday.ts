@@ -9,7 +9,7 @@ export const DOOMSDAY_CONFIRMED_INFO = {
   directors: 'Anthony & Joe Russo',
   primaryAntagonist: 'Victor von Doom / Doctor Doom (Portrayed by Robert Downey Jr.)',
   statusNote:
-    'Scheduled theatrical release. Marvel Studios has confirmed Robert Downey Jr. is portraying Victor von Doom—not an alternate Tony Stark variant.',
+    'Scheduled theatrical release. Marvel Studios has confirmed Robert Downey Jr. is portraying Victor von Doom, not an alternate Tony Stark variant.',
   confirmedFactions: [
     {
       faction: 'Avengers & Returnees',
@@ -37,7 +37,7 @@ export const DOOMSDAY_CONTEXT_MOVIES = [
   },
   {
     movieId: 'doctor-strange-multiverse-of-madness',
-    whyItMatters: 'Defines Incursions—collisions between universes that risk destroying one or both realities.'
+    whyItMatters: 'Defines Incursions: collisions between universes that risk destroying one or both realities.'
   },
   {
     movieId: 'the-marvels',
@@ -78,7 +78,7 @@ export const INITIAL_DOOMSDAY_THEORIES: DoomsdayTheory[] = [
     author: 'IndoreMarvelClub',
     title: 'Doctor Doom Targets Loki’s Multiversal Throne',
     description:
-      'With Tom Hiddleston confirmed in the cast, Victor von Doom may seek the source holding the branching timelines together—forcing Avengers, New Avengers, and X-Men to defend the Multiverse’s central nexus.',
+      'With Tom Hiddleston confirmed in the cast, Victor von Doom may seek the source holding the branching timelines together, forcing Avengers, New Avengers, and X-Men to defend the Multiverse’s central nexus.',
     category: 'Villain theories',
     votes: 37,
     createdAt: '2026-12-01',

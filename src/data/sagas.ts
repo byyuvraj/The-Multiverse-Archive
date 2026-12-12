@@ -58,7 +58,7 @@ export const INFINITY_STONES: InfinityStoneInfo[] = [
     aspect: 'Essence & Soul Exchange',
     firstVessel: 'Vormir Altar',
     summary:
-      'Hidden on desolate Vormir behind a permanent price—a soul for a soul. Both Gamora (2018) and Natasha Romanoff (2023) perished on its cliffs.',
+      'Hidden on desolate Vormir behind a permanent price: a soul for a soul. Both Gamora (2018) and Natasha Romanoff (2023) perished on its cliffs.',
     keyMovies: ['avengers-infinity-war', 'avengers-endgame']
   }
 ];

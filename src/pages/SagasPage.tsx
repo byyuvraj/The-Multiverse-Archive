@@ -31,8 +31,8 @@ export function SagasPage() {
                 Infinity Saga & Multiverse Saga
               </h1>
               <p className="max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Explore each overarching MCU narrative independently—from the six Infinity Stones
-                to multiversal Incursions—and compare how the universe evolved across two distinct
+                Explore each overarching MCU narrative independently, from the six Infinity Stones
+                to multiversal Incursions, and compare how the universe evolved across two distinct
                 eras.
               </p>
             </div>

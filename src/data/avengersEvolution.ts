@@ -9,7 +9,7 @@ export const AVENGERS_MILESTONES: AvengersMilestone[] = [
     summary:
       'Conceived by Nick Fury as the Avengers Initiative after meeting Carol Danvers in 1995, the team first assembled in 2012 when Loki wielded the Mind Stone Scepter and opened a Chitauri portal above Manhattan.',
     whatChanged:
-      'Individual heroes—Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye—shifted from isolated operatives into a unified defense response team.',
+      'Individual heroes (Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye) shifted from isolated operatives into a unified defense response team.',
     canonStatus: 'Established Canon',
     movieIds: ['iron-man', 'captain-america-the-first-avenger', 'thor', 'the-avengers'],
     keyCharacters: ['tony-stark', 'steve-rogers', 'thor', 'bruce-banner', 'natasha-romanoff', 'clint-barton', 'nick-fury'],
@@ -22,7 +22,7 @@ export const AVENGERS_MILESTONES: AvengersMilestone[] = [
     title: 'Expansion, Sokovia & The Civil War Schism',
     timeframe: 'Phase 2–3 · Age of Ultron to Civil War',
     summary:
-      'After S.H.I.E.L.D. collapsed due to HYDRA’s infiltration, Tony Stark funded the Avengers independently. Following the Sokovia crisis, Vision, Wanda Maximoff, Sam Wilson, and James Rhodes joined the active Compound roster—only for the Sokovia Accords to fracture the team in 2016.',
+      'After S.H.I.E.L.D. collapsed due to HYDRA’s infiltration, Tony Stark funded the Avengers independently. Following the Sokovia crisis, Vision, Wanda Maximoff, Sam Wilson, and James Rhodes joined the active Compound roster, only for the Sokovia Accords to fracture the team in 2016.',
     whatChanged:
       'The original roster expanded with enhanced and armored recruits, then split into UN-sanctioned loyalists and underground Secret Avengers.',
     canonStatus: 'Established Canon',
@@ -52,7 +52,7 @@ export const AVENGERS_MILESTONES: AvengersMilestone[] = [
     summary:
       'With the team still fractured from Civil War, Avengers fought on separate fronts: Iron Man, Spider-Man, and Doctor Strange allied with Guardians on Titan, while Captain America, Black Widow, Hulk, and Wakanda defended Vision in Wakanda.',
     whatChanged:
-      'Despite uniting Sorcerers, Wakandans, and cosmic outlaws, the lack of a unified Avengers front culminated in the Decimation—erasing half of all universe life.',
+      'Despite uniting Sorcerers, Wakandans, and cosmic outlaws, the lack of a unified Avengers front culminated in the Decimation, erasing half of all universe life.',
     canonStatus: 'Established Canon',
     movieIds: ['thor-ragnarok', 'black-panther', 'avengers-infinity-war', 'ant-man-and-the-wasp'],
     keyCharacters: ['tony-stark', 'steve-rogers', 'stephen-strange', 'tchalla', 'thor', 'peter-quill'],
@@ -70,7 +70,7 @@ export const AVENGERS_MILESTONES: AvengersMilestone[] = [
     title: 'The Blip, Time Heist & Endgame Aftermath',
     timeframe: 'Phase 3 · Avengers: Endgame',
     summary:
-      'During the five-year Blip, Natasha Romanoff coordinated remaining Earth and cosmic operatives including Rocket, Nebula, Okoye, Rhodey, and Carol Danvers. Scott Lang’s Quantum escape enabled the 2023 Time Heist—restoring the universe at the cost of Natasha Romanoff and Tony Stark, while Steve Rogers retired.',
+      'During the five-year Blip, Natasha Romanoff coordinated remaining Earth and cosmic operatives including Rocket, Nebula, Okoye, Rhodey, and Carol Danvers. Scott Lang’s Quantum escape enabled the 2023 Time Heist, restoring the universe at the cost of Natasha Romanoff and Tony Stark, while Steve Rogers retired.',
     whatChanged:
       'The founding era concluded permanently: Stark Tower and Avengers Compound lay in ruins, three founding Avengers departed active duty, and Sam Wilson received the shield.',
     canonStatus: 'Established Canon',
@@ -119,7 +119,7 @@ export const AVENGERS_MILESTONES: AvengersMilestone[] = [
     summary:
       'Incursions, TVA timeline instability, Monica Rambeau’s crossover into an X-Men universe, and Earth-828’s Fantastic Four crossing dimensions set the stage for Avengers: Doomsday (Dec 18, 2026), where multiple teams face Victor von Doom.',
     whatChanged:
-      'Official casting confirms Earth-616 Avengers, New Avengers, Wakandans, Fantastic Four, and legacy X-Men converging—while exact team alliances and Doom’s origin remain to be seen in theaters.',
+      'Official casting confirms Earth-616 Avengers, New Avengers, Wakandans, Fantastic Four, and legacy X-Men converging, while exact team alliances and Doom’s origin remain to be seen in theaters.',
     canonStatus: 'Developing Canon',
     movieIds: ['the-marvels', 'deadpool-and-wolverine', 'the-fantastic-four-first-steps'],
     keyCharacters: ['reed-richards', 'sue-storm', 'sam-wilson', 'yelena-belova', 'thor', 'loki'],

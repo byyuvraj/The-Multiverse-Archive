@@ -17,7 +17,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 126,
     director: 'Jon Favreau',
     synopsis:
-      'Industrialist genius Tony Stark is captured by the Ten Rings in Afghanistan, builds a powered armor suit to escape, and publicly declares himself Iron Man—igniting the modern superhero age and drawing S.H.I.E.L.D. Director Nick Fury to his door.',
+      'Industrialist genius Tony Stark is captured by the Ten Rings in Afghanistan, builds a powered armor suit to escape, and publicly declares himself Iron Man, igniting the modern superhero age and drawing S.H.I.E.L.D. Director Nick Fury to his door.',
     characters: ['tony-stark', 'james-rhodes', 'pepper-potts', 'nick-fury'],
     keyArtifactOrEvent: 'Mark I–III Arc Reactor Armor & S.H.I.E.L.D. Avengers Initiative',
     importantConnections: [
@@ -330,7 +330,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 112,
     director: 'Alan Taylor',
     synopsis:
-      'As the Nine Realms align in the Convergence, Jane Foster absorbs the Aether—an ancient weapon sought by Malekith and the Dark Elves—forcing Thor into an uneasy alliance with an imprisoned Loki.',
+      'As the Nine Realms align in the Convergence, Jane Foster absorbs the Aether (an ancient weapon sought by Malekith and the Dark Elves), forcing Thor into an uneasy alliance with an imprisoned Loki.',
     characters: ['thor', 'loki'],
     keyArtifactOrEvent: 'The Aether (Reality Stone) & Convergence',
     importantConnections: [
@@ -371,14 +371,14 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 136,
     director: 'Anthony & Joe Russo',
     synopsis:
-      'Working alongside Natasha Romanoff and new ally Sam Wilson, Steve Rogers uncovers Project Insight—a covert HYDRA takeover nested inside S.H.I.E.L.D.—and clashes with a brainwashed assassin from his past: the Winter Soldier.',
+      'Working alongside Natasha Romanoff and new ally Sam Wilson, Steve Rogers uncovers Project Insight (a covert HYDRA takeover nested inside S.H.I.E.L.D.) and clashes with a brainwashed assassin from his past: the Winter Soldier.',
     characters: ['steve-rogers', 'natasha-romanoff', 'sam-wilson', 'bucky-barnes', 'nick-fury', 'wanda-maximoff'],
     keyArtifactOrEvent: 'Collapse of S.H.I.E.L.D. & Project Insight',
     importantConnections: [
       {
         targetMovieId: 'avengers-age-of-ultron',
         label: 'Avengers Operate Independently',
-        description: 'With S.H.I.E.L.D. dissolved, the Avengers hunt remaining HYDRA cells—and Loki’s Scepter.'
+        description: 'With S.H.I.E.L.D. dissolved, the Avengers hunt remaining HYDRA cells and Loki’s Scepter.'
       },
       {
         targetMovieId: 'captain-america-civil-war',
@@ -802,7 +802,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 149,
     director: 'Anthony & Joe Russo',
     synopsis:
-      'With Thanos and the Black Order sweeping across the cosmos to assemble all six Infinity Stones, the fractured Avengers, Guardians, Wakandans, and Sorcerers unite across Titan and Wakanda—yet fail to stop the Snap.',
+      'With Thanos and the Black Order sweeping across the cosmos to assemble all six Infinity Stones, the fractured Avengers, Guardians, Wakandans, and Sorcerers unite across Titan and Wakanda, yet fail to stop the Snap.',
     characters: [
       'tony-stark',
       'steve-rogers',
@@ -871,7 +871,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 118,
     director: 'Peyton Reed',
     synopsis:
-      'Under house arrest after Civil War, Scott Lang partners with Hope van Dyne and Hank Pym to rescue Janet van Dyne from the Quantum Realm while clashing with the quantum-phasing Ghost—until the Blip strands Scott subatomically.',
+      'Under house arrest after Civil War, Scott Lang partners with Hope van Dyne and Hank Pym to rescue Janet van Dyne from the Quantum Realm while clashing with the quantum-phasing Ghost, until the Blip strands Scott subatomically.',
     characters: ['scott-lang', 'hope-van-dyne', 'ava-starr'],
     keyArtifactOrEvent: 'Quantum Tunnel & Scott Trapped in Quantum Realm',
     importantConnections: [
@@ -1071,7 +1071,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 134,
     director: 'Cate Shortland',
     synopsis:
-      'Fleeing the Sokovia Accords, Natasha Romanoff reunites with her surrogate Red Room family—Yelena Belova, Alexei Shostakov, and Melina Vostokoff—to dismantle General Dreykov’s flying fortress and free mind-controlled Widows.',
+      'Fleeing the Sokovia Accords, Natasha Romanoff reunites with her surrogate Red Room family (Yelena Belova, Alexei Shostakov, and Melina Vostokoff) to dismantle General Dreykov’s flying fortress and free mind-controlled Widows.',
     characters: ['natasha-romanoff', 'yelena-belova', 'alexei-shostakov', 'thaddeus-ross'],
     keyArtifactOrEvent: 'Red Room Liberation & Yelena Belova Debut',
     importantConnections: [
@@ -1226,7 +1226,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 126,
     director: 'Sam Raimi',
     synopsis:
-      'Protecting universe-hopping teenager America Chavez, Stephen Strange journeys across Earth-838 and a dying reality as a Darkhold-corrupted Wanda Maximoff unleashes the Scarlet Witch—leaving Strange warned of an Incursion.',
+      'Protecting universe-hopping teenager America Chavez, Stephen Strange journeys across Earth-838 and a dying reality as a Darkhold-corrupted Wanda Maximoff unleashes the Scarlet Witch, leaving Strange warned of an Incursion.',
     characters: ['stephen-strange', 'wanda-maximoff', 'wong', 'america-chavez', 'reed-richards'],
     keyArtifactOrEvent: 'The Darkhold, Earth-838 Illuminati & Incursions',
     importantConnections: [
@@ -1268,7 +1268,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 119,
     director: 'Taika Waititi',
     synopsis:
-      'Seeking inner peace alongside the Guardians before parting ways, Thor crosses paths with Gorr the God Butcher—and discovers Jane Foster wielding a reforged Mjolnir as the Mighty Thor.',
+      'Seeking inner peace alongside the Guardians before parting ways, Thor crosses paths with Gorr the God Butcher, and discovers Jane Foster wielding a reforged Mjolnir as the Mighty Thor.',
     characters: ['thor', 'valkyrie', 'peter-quill', 'rocket-raccoon', 'groot', 'drax', 'nebula', 'mantis'],
     keyArtifactOrEvent: 'Eternity’s Altar & Omnipotence City',
     importantConnections: [
@@ -1340,7 +1340,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 124,
     director: 'Peyton Reed',
     synopsis:
-      'Pulled deep into the Quantum Realm alongside Cassie Lang, Hope, Hank, and Janet, Scott Lang clashes with exiled warlord Kang the Conqueror over a multiversal power core—leaving Scott uneasy about what looms.',
+      'Pulled deep into the Quantum Realm alongside Cassie Lang, Hope, Hank, and Janet, Scott Lang clashes with exiled warlord Kang the Conqueror over a multiversal power core, leaving Scott uneasy about what looms.',
     characters: ['scott-lang', 'hope-van-dyne'],
     keyArtifactOrEvent: 'Quantum Multiversal Engine & Council of Kangs',
     importantConnections: [
@@ -1412,7 +1412,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 105,
     director: 'Nia DaCosta',
     synopsis:
-      'Anomalous jump-point rifts entangle the light-based powers of Carol Danvers, Monica Rambeau, and Kamala Khan, forcing them to unite against Dar-Benn—whose tear in space-time strands Monica in an alternate X-Men reality.',
+      'Anomalous jump-point rifts entangle the light-based powers of Carol Danvers, Monica Rambeau, and Kamala Khan, forcing them to unite against Dar-Benn, whose tear in space-time strands Monica in an alternate X-Men reality.',
     characters: ['carol-danvers', 'monica-rambeau', 'kamala-khan', 'nick-fury'],
     keyArtifactOrEvent: 'Quantum Bands & Alternate Reality Rift (Beast)',
     importantConnections: [
@@ -1541,7 +1541,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     runtimeMinutes: 127,
     director: 'Jake Schreier',
     synopsis:
-      'Trapped in a lethal black-ops vault by CIA Director Valentina Allegra de Fontaine, Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and John Walker forge an unlikely bond to reach Bob Reynolds—unleashing and confronting the Sentry / Void.',
+      'Trapped in a lethal black-ops vault by CIA Director Valentina Allegra de Fontaine, Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and John Walker forge an unlikely bond to reach Bob Reynolds, unleashing and confronting the Sentry / Void.',
     characters: ['yelena-belova', 'bucky-barnes', 'alexei-shostakov', 'john-walker', 'ava-starr', 'bob-reynolds'],
     keyArtifactOrEvent: 'Sentry Project & Emergence of the New Avengers',
     importantConnections: [
@@ -1623,7 +1623,7 @@ export const MCU_MOVIES: ArchiveEntry[] = [
     saga: 'Multiverse Saga',
     director: 'Destin Daniel Cretton',
     synopsis:
-      'Four years after erasing himself from the world’s memory, an isolated adult Peter Parker protects New York entirely on his own—until an escalating street-level conspiracy pulls him alongside Bruce Banner, Yelena Belova, and Frank Castle.',
+      'Four years after erasing himself from the world’s memory, an isolated adult Peter Parker protects New York entirely on his own, until an escalating street-level conspiracy pulls him alongside Bruce Banner, Yelena Belova, and Frank Castle.',
     characters: ['peter-parker', 'bruce-banner', 'yelena-belova'],
     keyArtifactOrEvent: 'Street-Level Isolation & Telepathic Conspiracy',
     importantConnections: [

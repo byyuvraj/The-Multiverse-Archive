@@ -419,7 +419,7 @@ export function DoomsdayPage() {
                   Audience Theories ({visibleTheories.length})
                 </h3>
                 <p className="text-xs text-zinc-400">
-                  Speculative fan theories—distinct from confirmed canon.
+                  Speculative fan theories, distinct from confirmed canon.
                 </p>
               </div>
 

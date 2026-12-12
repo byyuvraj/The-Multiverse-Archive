@@ -450,7 +450,7 @@ export function CharactersPage() {
                                 <span className="font-semibold text-white">
                                   {target ? target.name : rel.targetId}
                                 </span>
-                                <span className="ml-2 text-zinc-400">— {rel.relation}</span>
+                                <span className="ml-2 text-zinc-400">· {rel.relation}</span>
                               </div>
                             </div>
                             {target && <ArrowRight className="h-3.5 w-3.5 text-zinc-500" />}
