@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   type ArchiveEntry,
+  DOOMSDAY_CONTEXT_MOVIES,
   type TimelineMode,
   type TimelineScope,
   formatReleaseDate,
@@ -63,6 +64,7 @@ export function MovieDetailModal({
   const currentIndex = sorted.findIndex((m) => m.id === movie.id);
   const prevMovie = currentIndex > 0 ? sorted[currentIndex - 1] : null;
   const nextMovie = currentIndex >= 0 && currentIndex < sorted.length - 1 ? sorted[currentIndex + 1] : null;
+  const doomsdayNote = DOOMSDAY_CONTEXT_MOVIES.find((item) => item.movieId === movie.id);
 
   return (
     <div
@@ -195,6 +197,17 @@ export function MovieDetailModal({
                   {movie.keyArtifactOrEvent}
                 </p>
               </div>
+
+              {doomsdayNote && (
+                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+                  <p className="font-mono-code text-[10px] tracking-[0.16em] text-emerald-300 uppercase">
+                    Road to Avengers: Doomsday · Essential Watch
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-emerald-100 sm:text-sm">
+                    {doomsdayNote.whyItMatters}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 

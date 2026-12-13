@@ -498,16 +498,22 @@ export function CharactersPage() {
               <div className="border-t border-white/[0.08] pt-6">
                 <h3 className="mb-3 flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-zinc-400 uppercase">
                   <Film className="h-4 w-4 text-[#E11D48]" />
-                  MCU Theatrical Appearances ({selectedHero.appearances.length})
+                  Archived Appearances ({selectedHero.appearances.length})
                 </h3>
                 <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3">
                   {selectedHero.appearances.map((mId) => {
                     const m = getMovieById(mId);
                     if (!m) return null;
+                    const targetScope =
+                      m.continuity === 'fox-xmen'
+                        ? 'fox-xmen'
+                        : m.continuity === 'sony-marvel'
+                          ? 'sony-marvel'
+                          : 'mcu-all';
                     return (
                       <Link
                         key={m.id}
-                        to={`/timeline?movie=${m.id}`}
+                        to={`/timeline?scope=${targetScope}&movie=${m.id}`}
                         onClick={closeHero}
                         className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-2.5 text-xs transition hover:border-white/25 hover:bg-white/[0.07]"
                       >
@@ -519,7 +525,8 @@ export function CharactersPage() {
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-semibold text-white">{m.title}</p>
                           <p className="font-mono-code text-[10px] text-zinc-400">
-                            {m.releaseYear} · Phase {m.phase}
+                            {m.releaseYear} · {m.phase ? `Phase ${m.phase}` : m.saga}
+                            {m.mediaType === 'series' ? ' · Series' : ''}
                           </p>
                         </div>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-500" />

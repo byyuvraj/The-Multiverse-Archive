@@ -175,7 +175,8 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
       'the-avengers',
       'avengers-age-of-ultron',
       'captain-america-civil-war',
-      'avengers-endgame'
+      'avengers-endgame',
+      'hawkeye'
     ],
     teams: ['Avengers (Founding Member)', 'S.H.I.E.L.D. (Former)'],
     teamCategory: 'Avengers',
@@ -204,6 +205,7 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
       'captain-america-civil-war',
       'avengers-infinity-war',
       'avengers-endgame',
+      'falcon-and-winter-soldier',
       'captain-america-brave-new-world'
     ],
     teams: ['Avengers'],
@@ -233,6 +235,7 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
       'black-panther',
       'avengers-infinity-war',
       'avengers-endgame',
+      'falcon-and-winter-soldier',
       'captain-america-brave-new-world',
       'thunderbolts'
     ],
@@ -263,6 +266,7 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
       'captain-america-civil-war',
       'avengers-infinity-war',
       'avengers-endgame',
+      'wandavision',
       'doctor-strange-multiverse-of-madness'
     ],
     teams: ['Avengers (Former)'],
@@ -285,7 +289,7 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
     description:
       'Synthezoid born from J.A.R.V.I.S., Vibranium, Ultron’s cradle, and the Mind Stone. Worthy of lifting Mjolnir, Vision fought alongside the Avengers until Thanos tore the Mind Stone from his brow.',
     firstAppearance: 'avengers-age-of-ultron',
-    appearances: ['avengers-age-of-ultron', 'captain-america-civil-war', 'avengers-infinity-war'],
+    appearances: ['avengers-age-of-ultron', 'captain-america-civil-war', 'avengers-infinity-war', 'wandavision'],
     teams: ['Avengers'],
     teamCategory: 'Avengers',
     relatedCharacters: [
@@ -406,7 +410,7 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
     description:
       'Former U.S. Air Force pilot imbued with Tesseract energy in 1989. Nick Fury named the Avengers Initiative after her callsign, and she serves as Earth’s cosmic vanguard across the galaxy.',
     firstAppearance: 'captain-marvel',
-    appearances: ['captain-marvel', 'avengers-endgame', 'shang-chi', 'the-marvels'],
+    appearances: ['captain-marvel', 'avengers-endgame', 'shang-chi', 'ms-marvel', 'the-marvels'],
     teams: ['Avengers', 'The Marvels'],
     teamCategory: 'Avengers',
     relatedCharacters: [
@@ -729,7 +733,7 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
     description:
       'Red Room-trained assassin and surrogate sister to Natasha Romanoff. After liberating mind-controlled Widows and reckoning with Natasha’s death, Yelena unites a volatile squad in Thunderbolts*.',
     firstAppearance: 'black-widow',
-    appearances: ['black-widow', 'thunderbolts', 'spider-man-brand-new-day'],
+    appearances: ['black-widow', 'hawkeye', 'thunderbolts', 'spider-man-brand-new-day'],
     teams: ['Thunderbolts* / New Avengers'],
     teamCategory: 'Other Teams',
     relatedCharacters: [
@@ -873,7 +877,8 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
       'thor-the-dark-world',
       'thor-ragnarok',
       'avengers-infinity-war',
-      'avengers-endgame'
+      'avengers-endgame',
+      'loki-series'
     ],
     teams: ['Asgard', 'TVA (Variant)'],
     teamCategory: 'Independent',
@@ -913,31 +918,230 @@ export const MCU_CHARACTERS: CharacterProfile[] = [
     statusNote: 'Active · Earth-10005',
     description:
       'Self-aware mercenary from Earth-10005 who teamed with a Wolverine variant and resisted TVA pruning to preserve his dying reality.',
-    firstAppearance: 'deadpool-and-wolverine',
-    appearances: ['deadpool-and-wolverine'],
+    firstAppearance: 'deadpool',
+    appearances: ['deadpool', 'deadpool-2', 'deadpool-and-wolverine'],
     teams: ['Earth-10005'],
     teamCategory: 'Independent',
     relatedCharacters: [{ targetId: 'logan', relation: 'Reluctant Void & Earth-10005 partner' }],
     accentColor: '#DC2626',
     monogram: 'WW',
-    eraDebut: 'Phase 5 · 2024'
+    eraDebut: 'Fox X-Men · 2016'
   },
   {
     id: 'logan',
     imageUrl: '/media/characters/logan.jpg',
     name: 'Logan',
     alias: 'Wolverine',
-    statusNote: 'Active · Residing on Earth-10005',
+    statusNote: 'Earth-10005 Prime deceased (2029) · Variant active',
     description:
-      'Haunted mutant variant armed with adamantium claws who helped Wade Wilson stop Cassandra Nova and restore Earth-10005’s anchor energy.',
-    firstAppearance: 'deadpool-and-wolverine',
-    appearances: ['deadpool-and-wolverine'],
-    teams: ['X-Men (Alternate Reality)'],
-    teamCategory: 'Independent',
-    relatedCharacters: [{ targetId: 'wade-wilson', relation: 'Partner' }],
+      'Haunted mutant armed with adamantium claws whose 2029 death served as Earth-10005’s Anchor Being tragedy until a Wolverine variant helped Wade Wilson stop Cassandra Nova.',
+    firstAppearance: 'x-men-2000',
+    appearances: [
+      'x-men-2000',
+      'x2',
+      'x-men-the-last-stand',
+      'x-men-days-of-future-past',
+      'logan-film',
+      'deadpool-and-wolverine'
+    ],
+    teams: ['X-Men (Earth-10005)'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'wade-wilson', relation: 'Partner' },
+      { targetId: 'charles-xavier', relation: 'Mentor & father figure' },
+      { targetId: 'erik-lehnsherr', relation: 'Rival & reluctant ally' },
+      { targetId: 'scott-summers', relation: 'X-Men teammate' }
+    ],
     accentColor: '#FACC15',
     monogram: 'LG',
-    eraDebut: 'Phase 5 · 2024'
+    eraDebut: 'Fox X-Men · 2000'
+  },
+  {
+    id: 'charles-xavier',
+    imageUrl: '/media/characters/charles-xavier.jpg',
+    name: 'Charles Xavier',
+    alias: 'Professor X',
+    statusNote: 'Earth-10005 Leader · Confirmed for Avengers: Doomsday',
+    description:
+      'Telepathic founder of Xavier’s School for Gifted Youngsters who champions mutant-human coexistence and leads the X-Men across timelines.',
+    firstAppearance: 'x-men-2000',
+    appearances: ['x-men-2000', 'x2', 'x-men-the-last-stand', 'x-men-days-of-future-past', 'logan-film'],
+    teams: ['X-Men (Earth-10005)'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'erik-lehnsherr', relation: 'Oldest friend & ideological foil' },
+      { targetId: 'logan', relation: 'Trusted protector' },
+      { targetId: 'scott-summers', relation: 'First student & field leader' },
+      { targetId: 'hank-mccoy', relation: 'Colleague & confidant' }
+    ],
+    accentColor: '#38BDF8',
+    monogram: 'CX',
+    eraDebut: 'Fox X-Men · 2000'
+  },
+  {
+    id: 'erik-lehnsherr',
+    imageUrl: '/media/characters/erik-lehnsherr.jpg',
+    name: 'Erik Lehnsherr',
+    alias: 'Magneto',
+    statusNote: 'Earth-10005 · Confirmed for Avengers: Doomsday',
+    description:
+      'Holocaust survivor and master of magnetism who oscillates between Xavier’s fiercest adversary and his indispensable ally against existential mutant threats.',
+    firstAppearance: 'x-men-2000',
+    appearances: ['x-men-2000', 'x2', 'x-men-the-last-stand', 'x-men-days-of-future-past'],
+    teams: ['Brotherhood of Mutants', 'X-Men Ally (Earth-10005)'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'charles-xavier', relation: 'Lifelong friend & ideological rival' },
+      { targetId: 'mystique', relation: 'Longtime lieutenant' },
+      { targetId: 'logan', relation: 'Formidable rival' }
+    ],
+    accentColor: '#A855F7',
+    monogram: 'EL',
+    eraDebut: 'Fox X-Men · 2000'
+  },
+  {
+    id: 'hank-mccoy',
+    imageUrl: '/media/characters/hank-mccoy.jpg',
+    name: 'Hank McCoy',
+    alias: 'Beast',
+    statusNote: 'Alternate Reality X-Men · Confirmed for Avengers: Doomsday',
+    description:
+      'Brilliant biochemist and diplomat of the X-Men whose blue-furred physique conceals razor-sharp intellect; examined Monica Rambeau after her multiversal rift in The Marvels.',
+    firstAppearance: 'x-men-the-last-stand',
+    appearances: ['x-men-the-last-stand', 'x-men-days-of-future-past'],
+    teams: ['X-Men (Alternate Reality)'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'charles-xavier', relation: 'X-Men founder & mentor' },
+      { targetId: 'monica-rambeau', relation: 'Tended her after space-time rift' },
+      { targetId: 'scott-summers', relation: 'X-Men teammate' }
+    ],
+    accentColor: '#2563EB',
+    monogram: 'HM',
+    eraDebut: 'Fox X-Men · 2006'
+  },
+  {
+    id: 'scott-summers',
+    imageUrl: '/media/characters/scott-summers.jpg',
+    name: 'Scott Summers',
+    alias: 'Cyclops',
+    statusNote: 'Earth-10005 Field Leader · Confirmed for Avengers: Doomsday',
+    description:
+      'Disciplined strategist and field commander of the X-Men wielding optic concussive blasts through ruby-quartz lenses.',
+    firstAppearance: 'x-men-2000',
+    appearances: ['x-men-2000', 'x2', 'x-men-days-of-future-past'],
+    teams: ['X-Men (Earth-10005)'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'charles-xavier', relation: 'Mentor & father figure' },
+      { targetId: 'logan', relation: 'Teammate & rival' },
+      { targetId: 'hank-mccoy', relation: 'X-Men teammate' }
+    ],
+    accentColor: '#EF4444',
+    monogram: 'SS',
+    eraDebut: 'Fox X-Men · 2000'
+  },
+  {
+    id: 'kurt-wagner',
+    imageUrl: '/media/characters/kurt-wagner.jpg',
+    name: 'Kurt Wagner',
+    alias: 'Nightcrawler',
+    statusNote: 'Earth-10005 · Confirmed for Avengers: Doomsday',
+    description:
+      'Devout, acrobatic teleporting mutant recruited by the X-Men during the Alkali Lake crisis.',
+    firstAppearance: 'x2',
+    appearances: ['x2'],
+    teams: ['X-Men (Earth-10005)'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'charles-xavier', relation: 'X-Men leader' },
+      { targetId: 'logan', relation: 'Alkali Lake comrade' }
+    ],
+    accentColor: '#6366F1',
+    monogram: 'KW',
+    eraDebut: 'Fox X-Men · 2003'
+  },
+  {
+    id: 'mystique',
+    imageUrl: '/media/characters/mystique.jpg',
+    name: 'Raven Darkhölme',
+    alias: 'Mystique',
+    statusNote: 'Earth-10005 · Confirmed for Avengers: Doomsday',
+    description:
+      'Shape-shifting mutant operative whose 1973 choices became the fulcrum of Earth-10005’s Sentinel crisis and timeline reset.',
+    firstAppearance: 'x-men-2000',
+    appearances: ['x-men-2000', 'x2', 'x-men-days-of-future-past'],
+    teams: ['Brotherhood of Mutants', 'X-Men (Alternate Timeline)'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'erik-lehnsherr', relation: 'Brotherhood ally' },
+      { targetId: 'charles-xavier', relation: 'Adoptive sister in 1973 timeline' }
+    ],
+    accentColor: '#3B82F6',
+    monogram: 'RD',
+    eraDebut: 'Fox X-Men · 2000'
+  },
+  {
+    id: 'monica-rambeau',
+    imageUrl: '/media/characters/monica-rambeau.jpg',
+    name: 'Monica Rambeau',
+    alias: 'Photon',
+    statusNote: 'Stranded in Alternate X-Men Reality (The Marvels)',
+    description:
+      'S.A.B.E.R. astronaut who gained electromagnetic sight and phasing powers inside Wanda’s Westview Hex before sealing a multiversal tear that stranded her alongside Beast.',
+    firstAppearance: 'captain-marvel',
+    appearances: ['captain-marvel', 'wandavision', 'the-marvels'],
+    teams: ['S.A.B.E.R.', 'The Marvels'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'carol-danvers', relation: 'Surrogate aunt & teammate' },
+      { targetId: 'kamala-khan', relation: 'Light-entangled partner' },
+      { targetId: 'hank-mccoy', relation: 'Met in alternate X-Men reality' }
+    ],
+    accentColor: '#38BDF8',
+    monogram: 'MR',
+    eraDebut: 'Phase 3 · 2019'
+  },
+  {
+    id: 'kamala-khan',
+    imageUrl: '/media/characters/kamala-khan.jpg',
+    name: 'Kamala Khan',
+    alias: 'Ms. Marvel',
+    statusNote: 'Active · Recruiting young heroes on Earth-616',
+    description:
+      'Jersey City teen hero wielding hard-light Noor powers unlocked by a Quantum Band, uniting with Carol Danvers and Monica Rambeau in The Marvels.',
+    firstAppearance: 'ms-marvel',
+    appearances: ['ms-marvel', 'the-marvels'],
+    teams: ['The Marvels'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'carol-danvers', relation: 'Idol & teammate' },
+      { targetId: 'monica-rambeau', relation: 'The Marvels teammate' }
+    ],
+    accentColor: '#FACC15',
+    monogram: 'KK',
+    eraDebut: 'Phase 4 · 2022'
+  },
+  {
+    id: 'john-walker',
+    imageUrl: '/media/characters/john-walker.jpg',
+    name: 'John Walker',
+    alias: 'U.S. Agent',
+    statusNote: 'Active · New Avengers (Thunderbolts*)',
+    description:
+      'Decorated soldier briefly named the government’s replacement Captain America before taking Super-Soldier serum and joining Valentina’s Thunderbolts* / New Avengers.',
+    firstAppearance: 'falcon-and-winter-soldier',
+    appearances: ['falcon-and-winter-soldier', 'thunderbolts'],
+    teams: ['Thunderbolts* / New Avengers'],
+    teamCategory: 'Other Teams',
+    relatedCharacters: [
+      { targetId: 'sam-wilson', relation: 'Former shield rival' },
+      { targetId: 'bucky-barnes', relation: 'Thunderbolts* teammate' },
+      { targetId: 'yelena-belova', relation: 'Thunderbolts* teammate' }
+    ],
+    accentColor: '#DC2626',
+    monogram: 'JW',
+    eraDebut: 'Phase 4 · 2021'
   },
   {
     id: 'thanos',
@@ -973,13 +1177,10 @@ export const CHARACTER_DISPLAY_FALLBACKS: Record<string, string> = {
   'okoye': 'Okoye',
   'valkyrie': 'Valkyrie',
   'ava-starr': 'Ava Starr / Ghost',
-  'monica-rambeau': 'Monica Rambeau',
   'alexei-shostakov': 'Alexei Shostakov / Red Guardian',
   'sersi': 'Sersi',
   'ikaris': 'Ikaris',
   'america-chavez': 'America Chavez',
-  'kamala-khan': 'Kamala Khan / Ms. Marvel',
-  'john-walker': 'John Walker / U.S. Agent',
   'bob-reynolds': 'Bob Reynolds / Sentry',
   'marc-spector': 'Marc Spector / Moon Knight',
   'jennifer-walters': 'Jennifer Walters / She-Hulk',
@@ -996,10 +1197,5 @@ export const CHARACTER_DISPLAY_FALLBACKS: Record<string, string> = {
   'michael-morbius': 'Dr. Michael Morbius',
   'cassandra-webb': 'Cassandra Webb / Madame Web',
   'sergei-kravinoff': 'Sergei Kravinoff / Kraven',
-  'charles-xavier': 'Charles Xavier / Professor X',
-  'erik-lehnsherr': 'Erik Lehnsherr / Magneto',
-  'jean-grey': 'Jean Grey',
-  'scott-summers': 'Scott Summers / Cyclops',
-  'mystique': 'Raven Darkholme / Mystique',
-  'hank-mccoy': 'Hank McCoy / Beast'
+  'jean-grey': 'Jean Grey'
 };
