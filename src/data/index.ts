@@ -1,6 +1,7 @@
 import { MCU_MOVIES } from './movies';
 import { MCU_SERIES, SONY_MARVEL_MOVIES, FOX_XMEN_MOVIES } from './seriesAndAdjacent';
 import { MCU_CHARACTERS, CHARACTER_DISPLAY_FALLBACKS } from './characters';
+import { DOOMSDAY_CONTEXT_MOVIES } from './doomsday';
 import type { ArchiveEntry, CharacterProfile } from './types';
 
 export * from './types';
@@ -18,6 +19,8 @@ export const ALL_ARCHIVE_ENTRIES: ArchiveEntry[] = [
   ...SONY_MARVEL_MOVIES,
   ...FOX_XMEN_MOVIES
 ];
+
+export const DOOMSDAY_WATCH_IDS = new Set(DOOMSDAY_CONTEXT_MOVIES.map((item) => item.movieId));
 
 const entryMap = new Map<string, ArchiveEntry>(ALL_ARCHIVE_ENTRIES.map((m) => [m.id, m]));
 const characterMap = new Map<string, CharacterProfile>(MCU_CHARACTERS.map((c) => [c.id, c]));
@@ -40,6 +43,7 @@ export type TimelineMode = 'release' | 'chronological';
 
 export type TimelineScope =
   | 'mcu-all'
+  | 'doomsday-prep'
   | 'mcu-films'
   | 'mcu-series'
   | 'sony-marvel'
@@ -54,6 +58,8 @@ export function getEntriesByScope(scope: TimelineScope): ArchiveEntry[] {
       return MCU_SERIES;
     case 'mcu-all':
       return [...MCU_MOVIES, ...MCU_SERIES];
+    case 'doomsday-prep':
+      return ALL_ARCHIVE_ENTRIES.filter((entry) => DOOMSDAY_WATCH_IDS.has(entry.id));
     case 'sony-marvel':
       return SONY_MARVEL_MOVIES;
     case 'fox-xmen':

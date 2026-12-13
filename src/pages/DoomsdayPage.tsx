@@ -17,6 +17,7 @@ import {
   DOOMSDAY_CONFIRMED_INFO,
   DOOMSDAY_CONTEXT_MOVIES,
   type DoomsdayTheory,
+  type DoomsdayWatchItem,
   INITIAL_DOOMSDAY_THEORIES,
   type TheoryCategory,
   getMovieById
@@ -64,6 +65,7 @@ export function DoomsdayPage() {
 
   const [categoryFilter, setCategoryFilter] = useState<'All' | TheoryCategory>('All');
   const [sortBy, setSortBy] = useState<'votes' | 'newest'>('votes');
+  const [watchGroup, setWatchGroup] = useState<'All' | DoomsdayWatchItem['group']>('All');
 
   // Form state
   const [author, setAuthor] = useState('');
@@ -263,24 +265,52 @@ export function DoomsdayPage() {
 
         {/* ESSENTIAL MCU CONTEXT */}
         <div className="space-y-5">
-          <div>
-            <p className="font-mono-code flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] text-[#E11D48] uppercase">
-              <Film className="h-3.5 w-3.5" />
-              Essential Archive Context
-            </p>
-            <h2 className="font-display mt-1 text-2xl font-bold text-white sm:text-3xl">
-              Key Movies Leading Into Doomsday
-            </h2>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="font-mono-code flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] text-[#E11D48] uppercase">
+                <Film className="h-3.5 w-3.5" />
+                Essential Archive Watchlist ({DOOMSDAY_CONTEXT_MOVIES.length} Titles)
+              </p>
+              <h2 className="font-display mt-1 text-2xl font-bold text-white sm:text-3xl">
+                Must-Watch Movies & Series Before Doomsday
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(['All', 'MCU Films', 'Disney+ Series', 'X-Men Legacy'] as const).map((group) => (
+                <button
+                  key={group}
+                  type="button"
+                  onClick={() => setWatchGroup(group)}
+                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                    watchGroup === group
+                      ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
+                      : 'border-white/[0.1] bg-zinc-950 text-zinc-400 hover:border-white/25 hover:text-white'
+                  }`}
+                >
+                  {group}
+                </button>
+              ))}
+              <Link
+                to="/timeline?scope=doomsday-prep"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-black transition hover:bg-zinc-200"
+              >
+                <span>View All in Timeline</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {DOOMSDAY_CONTEXT_MOVIES.map((ctx) => {
+            {DOOMSDAY_CONTEXT_MOVIES.filter(
+              (ctx) => watchGroup === 'All' || ctx.group === watchGroup
+            ).map((ctx) => {
               const movie = getMovieById(ctx.movieId);
               if (!movie) return null;
               return (
                 <SpotlightCard key={movie.id} className="rounded-2xl">
                   <Link
-                    to={`/timeline?movie=${movie.id}`}
+                    to={`/timeline?scope=doomsday-prep&movie=${movie.id}`}
                     className="flex h-full items-start gap-4 p-4"
                   >
                     <img
@@ -290,9 +320,22 @@ export function DoomsdayPage() {
                     />
                     <div className="flex flex-1 flex-col justify-between">
                       <div>
-                        <span className="font-mono-code text-[10px] text-zinc-500 uppercase">
-                          Phase {movie.phase} · {movie.releaseYear}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-mono-code text-[10px] text-zinc-500 uppercase">
+                            {movie.phase ? `Phase ${movie.phase}` : movie.universeLabel.split('·')[0].trim()} · {movie.releaseYear}
+                          </span>
+                          <span
+                            className={`font-mono-code rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase ${
+                              ctx.group === 'Disney+ Series'
+                                ? 'bg-violet-500/20 text-violet-200'
+                                : ctx.group === 'X-Men Legacy'
+                                  ? 'bg-amber-500/20 text-amber-200'
+                                  : 'bg-white/10 text-zinc-200'
+                            }`}
+                          >
+                            {ctx.group}
+                          </span>
+                        </div>
                         <h3 className="font-display mt-1 text-base font-bold text-white">
                           {movie.title}
                         </h3>

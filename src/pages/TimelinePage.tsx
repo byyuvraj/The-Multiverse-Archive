@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import {
   ALL_ARCHIVE_ENTRIES,
+  DOOMSDAY_WATCH_IDS,
   FOX_XMEN_MOVIES,
   MCU_MOVIES,
   MCU_SERIES,
@@ -35,6 +36,7 @@ const STORAGE_MODE_KEY = 'avengers-archive-timeline-mode';
 
 const SCOPE_OPTIONS: Array<{ id: TimelineScope; label: string; count: number }> = [
   { id: 'mcu-all', label: 'MCU Films & Series', count: MCU_MOVIES.length + MCU_SERIES.length },
+  { id: 'doomsday-prep', label: 'Before Doomsday', count: DOOMSDAY_WATCH_IDS.size },
   { id: 'mcu-films', label: 'MCU Films', count: MCU_MOVIES.length },
   { id: 'mcu-series', label: 'Disney+ Series', count: MCU_SERIES.length },
   { id: 'sony-marvel', label: 'Sony Spider-Man & SSU', count: SONY_MARVEL_MOVIES.length },
@@ -122,6 +124,8 @@ export function TimelinePage() {
 
   const scopeDescription = (() => {
     switch (scope) {
+      case 'doomsday-prep':
+        return 'Essential MCU films, Disney+ series, and Fox X-Men movies recommended before watching Avengers: Doomsday.';
       case 'mcu-films':
         return 'Canonical Earth-616 MCU theatrical films from 2008 to 2026.';
       case 'mcu-series':
@@ -214,8 +218,12 @@ export function TimelinePage() {
                   onClick={() => setScope(opt.id)}
                   className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition ${
                     active
-                      ? 'border-white bg-white text-black'
-                      : 'border-white/[0.1] bg-zinc-950 text-zinc-300 hover:border-white/25 hover:text-white'
+                      ? opt.id === 'doomsday-prep'
+                        ? 'border-emerald-400 bg-emerald-400 text-black'
+                        : 'border-white bg-white text-black'
+                      : opt.id === 'doomsday-prep'
+                        ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400/60 hover:text-emerald-200'
+                        : 'border-white/[0.1] bg-zinc-950 text-zinc-300 hover:border-white/25 hover:text-white'
                   }`}
                 >
                   <span>{opt.label}</span>
@@ -447,6 +455,11 @@ export function TimelinePage() {
                                       )}
                                       {movie.universeLabel}
                                     </span>
+                                    {DOOMSDAY_WATCH_IDS.has(movie.id) && (
+                                      <span className="font-mono-code rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 uppercase">
+                                        Doomsday Prep
+                                      </span>
+                                    )}
                                   </div>
 
                                   <h2 className="font-display mt-2.5 text-xl font-bold text-white">

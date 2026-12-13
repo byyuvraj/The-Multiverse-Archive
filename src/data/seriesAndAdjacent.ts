@@ -1300,7 +1300,7 @@ export const FOX_XMEN_MOVIES: ArchiveEntry[] = [
     director: 'Bryan Singer',
     synopsis:
       'When Colonel William Stryker attacks Xavier’s Mansion and hijacks a secondary Cerebro at Alkali Lake to wipe out mutantkind, the X-Men and Magneto forge a temporary truce.',
-    characters: ['logan', 'charles-xavier', 'erik-lehnsherr', 'jean-grey', 'scott-summers', 'mystique'],
+    characters: ['logan', 'charles-xavier', 'erik-lehnsherr', 'jean-grey', 'scott-summers', 'mystique', 'kurt-wagner'],
     keyArtifactOrEvent: 'Alkali Lake Dam & Jean Grey’s Phoenix Sacrifice',
     importantConnections: [],
     artwork: {
